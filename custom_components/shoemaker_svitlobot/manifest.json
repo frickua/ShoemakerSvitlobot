@@ -1,0 +1,11 @@
+{
+  "domain": "shoemaker_svitlobot",
+  "name": "Shoemaker Svitlobot",
+  "version": "1.0.0",
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "requirements": [],
+  "documentation": "https://github.com<YOUR_USERNAME>/<YOUR_REPO>",
+  "issue_tracker": "https://github.com<YOUR_USERNAME>/<YOUR_REPO>/issues",
+  "codeowners": ["@frickua"]
+}
