@@ -17,25 +17,26 @@ async def async_setup_entry(
     coordinator = hass.data[DOMAIN][entry.entry_id]
     async_add_entities([
         SvitlobotBinarySensor(
-            coordinator, entry.entry_id, "isOn", "Electricity",
+            coordinator, entry.entry_id, "isOn", "electricity",
             BinarySensorDeviceClass.POWER, include_schedule=True
         ),
         SvitlobotBinarySensor(
-            coordinator, entry.entry_id, "shouldBeOn", "Scheduled Electricity",
+            coordinator, entry.entry_id, "shouldBeOn", "scheduled_electricity",
             BinarySensorDeviceClass.POWER, include_schedule=False
         ),
     ])
 
 
 class SvitlobotBinarySensor(CoordinatorEntity, BinarySensorEntity):
+    _attr_has_entity_name = True
     def __init__(
-            self, coordinator, entry_id: str, json_key: str, name: str,
+            self, coordinator, entry_id: str, json_key: str, translation_key: str,
             device_class: BinarySensorDeviceClass, include_schedule: bool = False
     ) -> None:
         super().__init__(coordinator)
         self._json_key = json_key
         self._include_schedule = include_schedule
-        self._attr_name = name
+        self._attr_translation_key = translation_key
         self._attr_unique_id = f"{entry_id}_{json_key}"
         self._attr_device_class = device_class
         self._attr_device_info = DeviceInfo(

@@ -5,6 +5,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.translation import async_get_translations
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
@@ -15,13 +16,23 @@ async def async_setup_entry(
         hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
     coordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([SvitlobotScheduleCalendar(coordinator, entry.entry_id)])
+    translations = await async_get_translations(
+        hass, hass.config.language, "common", {DOMAIN}
+    )
+    async_add_entities([
+        SvitlobotScheduleCalendar(coordinator, entry.entry_id, translations)
+    ])
 
 
 class SvitlobotScheduleCalendar(CoordinatorEntity, CalendarEntity):
-    def __init__(self, coordinator, entry_id: str) -> None:
+    _attr_has_entity_name = True
+    _attr_translation_key = "power_schedule"
+
+    def __init__(
+            self, coordinator, entry_id: str, translations: dict[str, str]
+    ) -> None:
         super().__init__(coordinator)
-        self._attr_name = "Power Schedule"
+        self._translations = translations
         self._attr_unique_id = f"{entry_id}_schedule_calendar"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry_id)},
@@ -30,23 +41,29 @@ class SvitlobotScheduleCalendar(CoordinatorEntity, CalendarEntity):
             model="Power Schedule API",
         )
 
+    def _t(self, key: str, default: str) -> str:
+        return self._translations.get(f"component.{DOMAIN}.common.{key}", default)
+
     def _make_event(
             self, start_dt: datetime, end_dt: datetime, is_outage: bool
     ) -> CalendarEvent:
         start_fmt = start_dt.strftime("%H:%M")
         end_fmt = end_dt.strftime("%H:%M")
+
         if is_outage:
-            summary = f"🔴 Power Outage ({start_fmt} – {end_fmt})"
-            description = f"No electricity from {start_fmt} until {end_fmt}"
+            label = self._t("power_outage", "Power Outage")
+            desc_tpl = self._t("outage_desc", "No electricity from {start} until {end}")
+            icon = "🔴"
         else:
-            summary = f"🟢 Power Present ({start_fmt} – {end_fmt})"
-            description = f"Electricity available from {start_fmt} until {end_fmt}"
+            label = self._t("power_present", "Power Present")
+            desc_tpl = self._t("present_desc", "Electricity available from {start} until {end}")
+            icon = "🟢"
 
         return CalendarEvent(
             start=start_dt,
             end=end_dt,
-            summary=summary,
-            description=description,
+            summary=f"{icon} {label} ({start_fmt} – {end_fmt})",
+            description=desc_tpl.format(start=start_fmt, end=end_fmt),
         )
 
     def _parse_events(self) -> list[CalendarEvent]:
@@ -64,7 +81,6 @@ class SvitlobotScheduleCalendar(CoordinatorEntity, CalendarEntity):
 
         raw_slots.sort(key=lambda x: x[0])
 
-        # Span from 00:00 of the first scheduled day to 00:00 after the last scheduled day
         first_start = raw_slots[0][0]
         last_end = raw_slots[-1][1]
 

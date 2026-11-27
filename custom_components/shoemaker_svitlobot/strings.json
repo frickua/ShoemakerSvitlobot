@@ -1,0 +1,57 @@
+{
+  "common": {
+    "power_outage": "Power Outage",
+    "power_present": "Power Present",
+    "outage_desc": "No electricity from {start} until {end}",
+    "present_desc": "Electricity available from {start} until {end}"
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Shoemaker Svitlobot",
+        "description": "Enter the URL of your Spring Boot schedule endpoint.",
+        "data": {
+          "url": "API URL"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "electricity": {
+        "name": "Electricity"
+      },
+      "scheduled_electricity": {
+        "name": "Scheduled electricity"
+      }
+    },
+    "sensor": {
+      "next_off_time": {
+        "name": "Next off time"
+      },
+      "next_on_time": {
+        "name": "Next on time"
+      },
+      "minutes_to_off": {
+        "name": "Minutes to off"
+      },
+      "minutes_to_on": {
+        "name": "Minutes to on"
+      },
+      "voltage_a": {
+        "name": "Voltage A"
+      },
+      "voltage_b": {
+        "name": "Voltage B"
+      },
+      "voltage_c": {
+        "name": "Voltage C"
+      }
+    },
+    "calendar": {
+      "power_schedule": {
+        "name": "Power schedule"
+      }
+    }
+  }
+}

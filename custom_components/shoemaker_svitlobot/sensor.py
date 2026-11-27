@@ -20,22 +20,23 @@ async def async_setup_entry(
 ) -> None:
     coordinator = hass.data[DOMAIN][entry.entry_id]
     entities = [
-        SvitlobotTimestampSensor(coordinator, entry.entry_id, "nextOffTime", "Next Off Time"),
-        SvitlobotTimestampSensor(coordinator, entry.entry_id, "nextOnTime", "Next On Time"),
-        SvitlobotDurationSensor(coordinator, entry.entry_id, "minutesToOff", "Minutes to Off"),
-        SvitlobotDurationSensor(coordinator, entry.entry_id, "minutesToOn", "Minutes to On"),
-        SvitlobotVoltageSensor(coordinator, entry.entry_id, "voltageA", "Voltage A"),
-        SvitlobotVoltageSensor(coordinator, entry.entry_id, "voltageB", "Voltage B"),
-        SvitlobotVoltageSensor(coordinator, entry.entry_id, "voltageC", "Voltage C"),
+        SvitlobotTimestampSensor(coordinator, entry.entry_id, "nextOffTime", "next_off_time"),
+        SvitlobotTimestampSensor(coordinator, entry.entry_id, "nextOnTime", "next_on_time"),
+        SvitlobotDurationSensor(coordinator, entry.entry_id, "minutesToOff", "minutes_to_off"),
+        SvitlobotDurationSensor(coordinator, entry.entry_id, "minutesToOn", "minutes_to_on"),
+        SvitlobotVoltageSensor(coordinator, entry.entry_id, "voltageA", "voltage_a"),
+        SvitlobotVoltageSensor(coordinator, entry.entry_id, "voltageB", "voltage_b"),
+        SvitlobotVoltageSensor(coordinator, entry.entry_id, "voltageC", "voltage_c"),
     ]
     async_add_entities(entities)
 
 
 class SvitlobotBaseSensor(CoordinatorEntity, SensorEntity):
-    def __init__(self, coordinator, entry_id: str, json_key: str, name: str) -> None:
+    _attr_has_entity_name = True
+    def __init__(self, coordinator, entry_id: str, json_key: str, translation_key: str) -> None:
         super().__init__(coordinator)
         self._json_key = json_key
-        self._attr_name = name
+        self._attr_translation_key = translation_key
         self._attr_unique_id = f"{entry_id}_{json_key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry_id)},

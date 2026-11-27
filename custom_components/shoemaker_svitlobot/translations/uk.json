@@ -1,0 +1,57 @@
+{
+  "common": {
+    "power_outage": "Відключення світла",
+    "power_present": "Світло є",
+    "outage_desc": "Електроенергія відсутня з {start} до {end}",
+    "present_desc": "Електроенергія є з {start} до {end}"
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Підключення до Shoemaker Svitlobot",
+        "description": "Введіть URL вашого Spring Boot API з графіком відключень.",
+        "data": {
+          "url": "URL адреса API"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "electricity": {
+        "name": "Електроенергія"
+      },
+      "scheduled_electricity": {
+        "name": "Електроенергія за графіком"
+      }
+    },
+    "sensor": {
+      "next_off_time": {
+        "name": "Наступне відключення"
+      },
+      "next_on_time": {
+        "name": "Наступне включення"
+      },
+      "minutes_to_off": {
+        "name": "Хвилин до відключення"
+      },
+      "minutes_to_on": {
+        "name": "Хвилин до включення"
+      },
+      "voltage_a": {
+        "name": "Напруга A"
+      },
+      "voltage_b": {
+        "name": "Напруга B"
+      },
+      "voltage_c": {
+        "name": "Напруга C"
+      }
+    },
+    "calendar": {
+      "power_schedule": {
+        "name": "Графік відключень"
+      }
+    }
+  }
+}
