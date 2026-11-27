@@ -5,7 +5,7 @@
   "config_flow": true,
   "iot_class": "local_polling",
   "requirements": [],
-  "documentation": "https://github.com<YOUR_USERNAME>/<YOUR_REPO>",
-  "issue_tracker": "https://github.com<YOUR_USERNAME>/<YOUR_REPO>/issues",
+  "documentation": "https://github.com/frickua/ShoemakerSvitlobot",
+  "issue_tracker": "https://github.com/frickua/ShoemakerSvitlobot/issues",
   "codeowners": ["@frickua"]
 }
